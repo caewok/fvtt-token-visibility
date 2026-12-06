@@ -1,3 +1,7 @@
+## 14.1.4
+Fix error and failing vision when on hex maps.
+Update libGeometry to v0.7.4.
+
 ## 14.1.3
 Fix LOS failure due to incorrect units when setting range from a detection mode.
 Change changelog dialog to DialogV2.
