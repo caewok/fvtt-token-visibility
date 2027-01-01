@@ -142,7 +142,7 @@ export class DocumentUpdateTracker {
     Wall: 0,
     Tile: 0,
     AmbientLight: 0,
-    Sound: 0,
+    AmbientSound: 0,
     Region: 0,
   }
 
@@ -151,7 +151,7 @@ export class DocumentUpdateTracker {
     Wall: 0,
     Tile: 0,
     AmbientLight: 0,
-    Sound: 0,
+    AmbientSound: 0,
     Region: 0,
   }
 
