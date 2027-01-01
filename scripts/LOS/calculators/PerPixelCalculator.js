@@ -33,7 +33,7 @@ export class PercentVisibleCalculatorPerPixel extends PercentVisibleCalculatorPo
 
       // The point must not be occluded by the sphere in relation to the viewer.
       // Vieweable if: Occluded r^2 + (distance vp --> ctr)^2 > (distance vp --> pt) ^2.
-      const thresholdDistance = sphere.radiusSquared + Point3d.distanceSquaredBetween(vp, sphere.center);
+      const thresholdDistance = Point3d.distanceSquaredBetween(vp, sphere.center) - sphere.radiusSquared;
       for ( const pt of this.targetShape.iterateFacePoints() ) {
         if ( thresholdDistance > Point3d.distanceSquaredBetween(vp, pt) ) yield pt;
       }
