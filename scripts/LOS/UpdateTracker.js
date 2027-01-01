@@ -144,7 +144,7 @@ export class DocumentUpdateTracker {
     AmbientLight: 0,
     AmbientSound: 0,
     Region: 0,
-  }
+  };
 
   static trackedDocumentDeletion = {
     Token: 0,
@@ -153,7 +153,7 @@ export class DocumentUpdateTracker {
     AmbientLight: 0,
     AmbientSound: 0,
     Region: 0,
-  }
+  };
 
   static trackedDocumentUpdateAttributes = {
     Token: new Map(),
@@ -162,7 +162,7 @@ export class DocumentUpdateTracker {
     AmbientLight: new Map(),
     AmbientSound: new Map(),
     Region: new Map(),
-  }
+  };
 
   // Not currently used but could be use to track placeable refresh, e.g. preview token movement.
   /*
@@ -297,7 +297,7 @@ export class DocumentUpdateTracker {
   #attributeKeys = new Map();
 
   /** @type {string} */
-  type = ""
+  type = "";
 
   constructor(type, attributes) {
     this.type = type;
@@ -313,7 +313,7 @@ export class DocumentUpdateTracker {
    * If called repeatedly, will return the same value each time.
    * @returns {boolean}
    */
-  get creationOccurred() { return this.constructor.trackedDocumentCreation[this.type] > this.#creationKey }
+  get creationOccurred() { return this.constructor.trackedDocumentCreation[this.type] > this.#creationKey; }
 
   /**
    * Store the latest creation/deletion trigger.
@@ -388,7 +388,7 @@ export class TokenUpdateTracker {
 
   static registerUpdateTokenDocumentHook() {
     if ( this.#updateTokenHook ) return; // Only register once.
-    const name = `updateToken`;
+    const name = "updateToken";
     const method = this._onTokenDocumentUpdate;
     const id = Hooks.on(name, method.bind(this));
     this.#updateTokenHook = { name, method, id };
@@ -396,7 +396,7 @@ export class TokenUpdateTracker {
 
   static registerRefreshTokenHook() {
     if ( this.#refreshTokenHook ) return; // Only register once.
-    const name = `refreshToken`;
+    const name = "refreshToken";
     const method = this._onTokenRefresh;
     const id = Hooks.on(name, method.bind(this));
     this.#refreshTokenHook = { name, method, id };

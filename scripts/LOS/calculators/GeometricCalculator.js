@@ -71,7 +71,7 @@ export class PercentVisibleGeometricResult extends PercentVisibleResult {
           continue; // Layer misses this piece.
         }
         next.push({ paths: inside, T: T * transmittance });
-        const outside = layerPaths.diffPaths(paths); // piece minus layer
+        const outside = layerPaths.diffPaths(paths); // Piece minus layer
         if ( Math.abs(outside.area || 0) ) next.push({ paths: outside, T });
       }
       pieces = this.constructor._mergeByTransmittance(next);
@@ -130,7 +130,7 @@ export class PercentVisibleGeometricResult extends PercentVisibleResult {
     // Combine the visible target paths. Ignore blocking paths. (Union would minimize; intersect would maximize.)
     out = this.clone();
     out.data.targetPaths = out.data.targetPaths.add(other.data.targetPaths).union();
-    out.data.visibleTargetPaths = out.visibleTargetPaths.add(otehr.visibleTargetPaths).union();
+    out.data.visibleTargetPaths = out.visibleTargetPaths.add(other.visibleTargetPaths).union();
     return out;
   }
 }
@@ -235,21 +235,21 @@ export class PercentVisibleCalculatorGeometric extends PercentVisibleCalculatorA
       if ( !this._faceCanOcclude(face) ) continue;
       yield face;
     }
+  }
 
-    /**
-     * Can a segment from the viewpoint to any part of the target cross this face's plane?
-     */
-    _faceCanOcclude(face) {
-      const plane = face.plane;
-      if ( !plane ) return true; // E.g., spheres.
-      const side = Math.sign(plane.whichSide(this.viewpoint));
-      if ( !side ) return true;
-      using tmp = Point3d.tmp;
-      for ( const pt of this.targetShape.aabb.iterateVertices(tmp) ) {
-        if ( plane.whichSide(pt) * side < 0 ) return true;
-      }
-      return false;
+  /**
+   * Can a segment from the viewpoint to any part of the target cross this face's plane?
+   */
+  _faceCanOcclude(face) {
+    const plane = face.plane;
+    if ( !plane ) return true; // E.g., spheres.
+    const side = Math.sign(plane.whichSide(this.viewpoint));
+    if ( !side ) return true;
+    using tmp = Point3d.tmp;
+    for ( const pt of this.targetShape.aabb.iterateVertices(tmp) ) {
+      if ( plane.whichSide(pt) * side < 0 ) return true;
     }
+    return false;
   }
 
   /**
@@ -369,12 +369,14 @@ export class PercentVisibleCalculatorGeometric extends PercentVisibleCalculatorA
     const terrainObstaclePaths = this._combineTerrainObstaclePolys();
     let solidObstaclePaths = this._combineObstaclePolys();
     if ( terrainObstaclePaths
-      && !terrainObstaclePaths.area.almostEqual(0) ) solidObstaclePaths = solidObstaclePaths.add(terrainObstaclePaths).union();
+      && !terrainObstaclePaths.area.almostEqual(0) ) solidObstaclePaths = solidObstaclePaths
+      .add(terrainObstaclePaths)
+      .union();
     return solidObstaclePaths;
   }
 
   _combineObstaclePolys() {
-    const ClipperPaths = CONFIG[GEOMETRY_LIB_ID].CONFIG.ClipperPaths
+    const ClipperPaths = CONFIG[GEOMETRY_LIB_ID].CONFIG.ClipperPaths;
     const n = this.solidObstaclePolys.length;
     if ( !n ) return new ClipperPaths(undefined, { scalingFactor: this.constructor.SCALING_FACTOR });
     const clipperOpts = this.clipperOpts;
@@ -414,7 +416,7 @@ export class PercentVisibleCalculatorGeometric extends PercentVisibleCalculatorA
    * Draw the 3d objects in the popout.
    */
   _draw3dDebug(result, draw, { width = 100, height = 100 } = {}) {
-    // calculate() skips _calculate() when there are no obstacles or the viewpoint is out of range.
+    // The calculate() method skips _calculate() when there are no obstacles or the viewpoint is out of range.
     // The polygon arrays are then stale, so build them for this viewpoint.
     if ( !result.data.targetPaths ) this._buildPerspectivePolygons();
 
@@ -423,21 +425,26 @@ export class PercentVisibleCalculatorGeometric extends PercentVisibleCalculatorA
 
     // Draw the target in 3d, centered at 0,0.
     // Scale the target graphics to fit in the view window.
-    targetPolys.forEach(poly => poly.scale({ x: width, y: height }).draw2d({ draw, color: colors.red, width: 2, fill: colors.lightred, fillAlpha: 0.5 }));
+    targetPolys.forEach(poly => poly.scale({ x: width, y: height })
+      .draw2d({ draw, color: colors.red, width: 2, fill: colors.lightred, fillAlpha: 0.5 }));
 
     // Draw the grid shape.
     // TODO: Fix; use Polygon3d
     /*
     if ( this._config.largeTarget ) this._gridPolys.forEach(poly =>
-      draw.shape(poly.scale({ x: width, y: height }), { color: colors.orange, fill: colors.lightorange, fillAlpha: 0.4 }));
+      draw.shape(poly.scale({ x: width, y: height }), {
+        color: colors.orange, fill: colors.lightorange, fillAlpha: 0.4 }));
     */
 
     // Draw the detected obstacles.
-    solidObstaclePolys.forEach(poly => poly.scale({ x: width, y: height }).draw2d({ draw, color: colors.blue, fill: colors.lightblue, fillAlpha: 0.75 }));
-    terrainObstaclePolys.forEach(poly => poly.scale({ x: width, y: height }).draw2d({ draw, color: colors.green, fill: colors.lightgreen, fillAlpha: 0.5 }));
+    solidObstaclePolys.forEach(poly => poly.scale({ x: width, y: height })
+      .draw2d({ draw, color: colors.blue, fill: colors.lightblue, fillAlpha: 0.75 }));
+    terrainObstaclePolys.forEach(poly => poly.scale({ x: width, y: height })
+      .draw2d({ draw, color: colors.green, fill: colors.lightgreen, fillAlpha: 0.5 }));
 
     this.layerPolys.forEach(({ polys, opacity }) => polys.forEach(poly =>
-      poly.scale({ x: width, y: height }).draw2d({ draw, color: colors.orange, fill: colors.orange, fillAlpha: 0.75 * opacity })));
+      poly.scale({ x: width, y: height })
+        .draw2d({ draw, color: colors.orange, fill: colors.orange, fillAlpha: 0.75 * opacity })));
   }
 }
 

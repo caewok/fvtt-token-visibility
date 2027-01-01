@@ -191,8 +191,6 @@ export class Viewpoint {
     const cornerCats = CATS.filter(k => bs.hasIndex(PI.CORNERS[k]));
     const sideCats = CATS.filter(k => bs.hasIndex(PI.SIDES[k]));
 
-
-
     // Classify shape points into corners or sides.
     const ip = tokenShape.internalPoints;
     const cornerIdx = [];

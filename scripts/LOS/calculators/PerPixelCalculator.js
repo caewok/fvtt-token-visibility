@@ -8,7 +8,6 @@ import { PercentVisiblePointsResultAbstract, PercentVisibleCalculatorPointsAbstr
 
 // Geometry
 import { Point3d } from "../../geometry/3d/Point3d.js";
-import { Plane } from "../../geometry/3d/Plane.js";
 import { SpherePrimitive } from "../../geometry/placeable_geometry/InstancedGeometricPrimitive.js";
 
 export class PercentVisiblePerPixelResult extends PercentVisiblePointsResultAbstract {}
