@@ -701,7 +701,6 @@ export class DebugVisibilityViewerArea3dPIXI extends DebugVisibilityViewerWithPo
 
   _destroyPopout() {
     this.popoutStage?.removeChildren();
-    this.popout.pixiApp.stage.removeChildren();
     this.#popoutGraphics.forEach(g => {
       if ( !g.destroyed ) g.destroy();
     });
