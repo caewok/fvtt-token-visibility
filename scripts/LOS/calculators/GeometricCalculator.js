@@ -229,13 +229,26 @@ export class PercentVisibleCalculatorGeometric extends PercentVisibleCalculatorA
    */
   *_iterateFacesForObstacleShape(shape) {
     const dir = shape.direction;
-    if ( !dir ) yield* shape.faces;
-    else {
-      const vp = this.viewpoint;
-      for ( const face of shape.faces ) {
-        if ( dir * face.plane.whichSide(vp) < 0 ) continue;
-        yield face;
+    const vp = this.viewpoint;
+    for ( const face of shape.faces ) {
+      if ( dir && dir * face.plane.whichSide(vp) < 0 ) continue;
+      if ( !this._faceCanOcclude(face) ) continue;
+      yield face;
+    }
+
+    /**
+     * Can a segment from the viewpoint to any part of the target cross this face's plane?
+     */
+    _faceCanOcclude(face) {
+      const plane = face.plane;
+      if ( !plane ) return true; // E.g., spheres.
+      const side = Math.sign(plane.whichSide(this.viewpoint));
+      if ( !side ) return true;
+      using tmp = Point3d.tmp;
+      for ( const pt of this.targetShape.aabb.iterateVertices(tmp) ) {
+        if ( plane.whichSide(pt) * side < 0 ) return true;
       }
+      return false;
     }
   }
 
