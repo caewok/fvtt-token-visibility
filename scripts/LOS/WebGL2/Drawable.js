@@ -600,7 +600,7 @@ export class TexturedDrawable extends Drawable {
     // Tell the normal shader program to map the uTextures array to texture units 0–15.
     const uTexturesLoc = gl.getUniformLocation(this.programInfo.program, "uTextures[0]");
     if ( uTexturesLoc !== null ) {
-      this.webGL2.useProgram(this.programInfo.program);
+      this.webGL2.useProgram(this.programInfo);
       gl.uniform1iv(uTexturesLoc, textureUnits);
     }
 
@@ -613,7 +613,7 @@ export class TexturedDrawable extends Drawable {
     // Same for debug program.
     const uTexturesDebugLoc = gl.getUniformLocation(this.debugProgramInfo.program, "uTextures[0]");
     if ( uTexturesDebugLoc !== null ) {
-      this.webGL2.useProgram(this.debugProgramInfo.program);
+      this.webGL2.useProgram(this.debugProgramInfo);
       gl.uniform1iv(uTexturesDebugLoc, textureUnits);
     }
   }
