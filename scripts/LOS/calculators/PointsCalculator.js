@@ -324,8 +324,8 @@ export class PercentVisibleCalculatorPointsAbstract extends PercentVisibleCalcul
 
       if ( transmittance.has(i) ) {
         const opacity = transmittance.get(i);
-        if ( opacity.almostEqual(0) ) opts.color = Draw.COLORS.blue;
-        else if ( opacity.almostEqual(1) ) opts.color = Draw.COLORS.red;
+        if ( opacity.almostEqual(0) ) opts.color = Draw.COLORS.red;
+        else if ( opacity.almostEqual(1) ) opts.color = Draw.COLORS.blue;
         else {
           opts.color = Draw.COLORS.orange;
           opts.fillAlpha = opacity;
