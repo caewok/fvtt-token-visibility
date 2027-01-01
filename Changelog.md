@@ -1,3 +1,6 @@
+## 14.1.6
+Fix undefined error re ring.sides. Closes #99.
+
 ## 14.1.5
 Fix undefined error when Viewpoint tried to get mid-points.
 Update libGeometry to v0.7.6.

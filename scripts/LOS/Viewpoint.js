@@ -229,7 +229,7 @@ export class Viewpoint {
     for ( const [, ring, zInset] of elevations ) {
       if ( useCenter ) out.push(place(c, zInset, ring.corners[0].z));
       for ( const i of cornerIdx ) out.push(place(ring.corners[i], zInset));
-      for ( const i of sideIdx ) out.push(place(ring.sides[i], zInset));
+      for ( const i of sideIdx ) out.push(place(ring.mids[i], zInset));
     }
     return out;
   }
