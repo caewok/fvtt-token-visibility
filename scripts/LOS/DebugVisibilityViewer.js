@@ -181,10 +181,10 @@ export class DebugVisibilityViewerAbstract {
     { refreshToken: "onRefreshToken" },
     { createWall: "render" },
     { updateWall: "render" },
-    { removeWall: "render" },
+    { deleteWall: "render" },
     { createTile: "render" },
     { updateTile: "render" },
-    { removeTile: "render" },
+    { deleteTile: "render" },
   ];
 
   /**
