@@ -8,9 +8,7 @@ PIXI,
 
 // LOS folder
 import { PercentVisibleCalculatorAbstract, PercentVisibleResult } from "./PercentVisibleCalculator.js";
-import { ViewerLOS } from "../ViewerLOS.js";
 import { Viewpoint } from "../Viewpoint.js";
-import { SmallBitSet } from "../SmallBitSet.js";
 import { FastBitSet } from "../FastBitSet/FastBitSet.js";
 import { squaresUnderToken, hexesUnderToken } from "../shapes_under_token.js";
 
@@ -75,6 +73,7 @@ export class PercentVisiblePointsResultAbstract extends PercentVisibleResult {
     }
     return area;
   }
+
   /**
    * Visibility weight of 1 point.
    * @param {number} i      Index of the point
@@ -345,8 +344,8 @@ export class PercentVisiblePointsResult extends PercentVisiblePointsResultAbstra
 
   constructor() {
     super();
-    this.data.unobscured = new SmallBitSet();
-    this.data.potentiallyVisible = new SmallBitSet();
+    this.data.unobscured = new FastBitSet(); // A hex token can have above 36 points.
+    this.data.potentiallyVisible = new FastBitSet();
   }
 }
 
