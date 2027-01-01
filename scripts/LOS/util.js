@@ -429,7 +429,7 @@ export class IndexWeakMap extends WeakMap {
     for ( let i = 0, iMax = index.length; i < iMax; i += 1 ) {
       const elem = index[i];
       if ( elem == null ) yield i;
-      else if ( typeof elem.deref() === "undefined") return i;
+      else if ( typeof elem.deref() === "undefined") yield i;
     }
     yield index.length;
   }
