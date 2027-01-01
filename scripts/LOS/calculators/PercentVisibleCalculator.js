@@ -317,7 +317,7 @@ export class PercentVisibleCalculatorAbstract {
     // Better to create new each time for now, otherwise percentVisible might be inadvertently set.
     this.lastResult = this._createResult();
     this.setView();
-    if ( !this.occlusionTester.hasObstacles ) return this.lastResult.makeFullyVisible();
+    if ( !this.occlusionTester.hasObstacles && this._withinRadius() ) return this.lastResult.makeFullyVisible();
     return this._calculate();
   }
 
