@@ -105,7 +105,7 @@ export class DocumentUpdateTracker {
       "c",
       "flags.elevatedvision.elevation.top",
       "flags.elevatedvision.elevation.bottom",
-      "flags.wall-height.top",
+      "flags.wall-height.bottom",
       "flags.wall-height.top",
       "dir",
     ],
