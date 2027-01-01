@@ -129,8 +129,8 @@ export class PercentVisibleGeometricResult extends PercentVisibleResult {
     // The target area could change, given the different views.
     // Combine the visible target paths. Ignore blocking paths. (Union would minimize; intersect would maximize.)
     out = this.clone();
-    out.data.targetPaths = out.data.targetPaths.union(other.data.targetPaths);
-    out.data.visibleTargetPaths = out.visibleTargetPaths.union(other.visibleTargetPaths);
+    out.data.targetPaths = out.data.targetPaths.add(other.data.targetPaths).union();
+    out.data.visibleTargetPaths = out.visibleTargetPaths.add(otehr.visibleTargetPaths).union();
     return out;
   }
 }
