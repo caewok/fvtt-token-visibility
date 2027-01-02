@@ -749,7 +749,7 @@ export class ConstrainedDrawable extends Drawable {
 
     // Sort by closest plane to the center of the token.
     using ctr = tokenAABB.center;
-    out.sort((obj0, obj1) => Math.abs(obj0.plane.distanceToPoint(ctr) - obj1.plane.distanceToPoint(ctr)));
+    out.sort((obj0, obj1) => Math.abs(obj0.plane.distanceToPoint(ctr)) - Math.abs(obj1.plane.distanceToPoint(ctr))));
     return out.map(obj => obj.coords);
   }
 
