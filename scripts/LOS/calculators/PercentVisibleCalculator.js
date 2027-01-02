@@ -140,6 +140,11 @@ export class PercentVisibleResult {
   blendMaximize(other) {
     const { FULL, NONE } = this.constructor.VISIBILITY;
 
+    // A result with only a percentage (no area data) cannot be merged; keep one of the two.
+    if ( this.percentVisibleOverriden || other.percentVisibleOverriden ) {
+      return (this.percentVisible >= other.percentVisible ? this : other).clone();
+    }
+
     // If this type is full, maximize will be full.
     if ( this.visibility === FULL ) return this.clone();
 
@@ -155,6 +160,11 @@ export class PercentVisibleResult {
 
   blendMinimize(other) {
     const { FULL, NONE } = this.constructor.VISIBILITY;
+
+    // A result with only a percentage (no area data) cannot be merged; keep one of the two.
+    if ( this.percentVisibleOverriden || other.percentVisibleOverriden ) {
+      return (this.percentVisible <= other.percentVisible ? this : other).clone();
+    }
 
     // If both are full, minimize will be full.
     if ( this.visibility === FULL && other.visibility === FULL ) return this.clone();

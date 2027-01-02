@@ -6,6 +6,7 @@ PIXI,
 "use strict";
 
 // LOS folder
+import { CloseRangeFallbackMixin } from "./CloseRangeFallback.js";
 import { PercentVisibleCalculatorAbstract, PercentVisibleResult } from "./PercentVisibleCalculator.js";
 
 // Geometry
@@ -37,6 +38,7 @@ export class PercentVisibleGeometricResult extends PercentVisibleResult {
     d.blockingPaths = blockingPaths?.clone() ?? null;
     d.visibleTargetPaths = visibleTargetPaths?.clone() ?? null;
     d.layers = layers?.map(l => ({ paths: l.paths.clone(), transmittance: l.transmittance })) ?? null;
+    if ( this.percentVisibleOverriden ) out.percentVisible = this.percentVisible;
     return out;
   }
 
@@ -135,7 +137,7 @@ export class PercentVisibleGeometricResult extends PercentVisibleResult {
   }
 }
 
-export class PercentVisibleCalculatorGeometric extends PercentVisibleCalculatorAbstract {
+export class PercentVisibleCalculatorGeometric extends CloseRangeFallbackMixin(PercentVisibleCalculatorAbstract) {
 
   /** @type {class} */
   static resultClass = PercentVisibleGeometricResult;
@@ -148,6 +150,7 @@ export class PercentVisibleCalculatorGeometric extends PercentVisibleCalculatorA
   _calculate() {
     const result = super._calculate(); // Test radius between viewpoint and target.
     if ( result.visibility === PercentVisibleResult.VISIBILITY.NONE ) return result; // Outside of radius.
+    if ( this.viewpointTooClose() ) return this._rayCalculate();
     result.visibility = PercentVisibleResult.VISIBILITY.MEASURED;
 
     this._buildPerspectivePolygons();

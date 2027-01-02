@@ -11,6 +11,7 @@ import { LOSRendererWebGL2 } from "../WebGL2/LOSRendererWebGL2.js";
 import { RedPixelCounter } from "../WebGL2/RedPixelCounter.js";
 
 // LOS folder
+import { CloseRangeFallbackMixin } from "./CloseRangeFallback.js";
 import { PercentVisibleCalculatorAbstract, PercentVisibleResult } from "./PercentVisibleCalculator.js";
 
 // Base folder
@@ -64,6 +65,7 @@ export class PercentVisibleWebGL2Result extends PercentVisibleResult {
       targetCount,
       transmittance: transmittance ? new Map(transmittance) : null,
     });
+    if ( this.percentVisibleOverriden ) out.percentVisible = this.percentVisible;
     return out;
   }
 
@@ -117,7 +119,7 @@ export class PercentVisibleWebGL2Result extends PercentVisibleResult {
   }
 }
 
-export class PercentVisibleCalculatorWebGL2 extends PercentVisibleCalculatorAbstract {
+export class PercentVisibleCalculatorWebGL2 extends CloseRangeFallbackMixin(PercentVisibleCalculatorAbstract) {
 
   /** @type {class} */
   static resultClass = PercentVisibleWebGL2Result;
@@ -236,6 +238,7 @@ export class PercentVisibleCalculatorWebGL2 extends PercentVisibleCalculatorAbst
   _calculate() {
     const result = super._calculate(); // Test radius between viewpoint and target.
     if ( result.visibility === PercentVisibleResult.VISIBILITY.NONE ) return result; // Outside of radius.
+    if ( this.viewpointTooClose() ) return this._rayCalculate();
     if ( !this.isReady ) return result.makeFullyNotVisible();
     result.visibility = PercentVisibleResult.VISIBILITY.MEASURED;
 
